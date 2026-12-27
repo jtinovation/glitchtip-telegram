@@ -25,7 +25,7 @@ pub fn format_payload(payload: &Payload) -> String {
         .join("\n");
 
     MESSAGE_TEMPLATE
-        .replace("{text}", &payload.text)
+        .replace("{text}", &esc(&payload.text))
         .replace("{attachments}", &attachments_text)
         .trim()
         .to_string()
@@ -39,14 +39,21 @@ fn format_attachment(att: &Attachment) -> String {
         .unwrap_or_default();
 
     ATTACHMENT_TEMPLATE
-        .replace("{title}", &att.title)
-        .replace("{link}", att.title_link.as_deref().unwrap_or(""))
-        .replace("{attach_text}", att.text.as_deref().unwrap_or(""))
+        .replace("{title}", &esc(&att.title))
+        .replace("{link}", &esc(att.title_link.as_deref().unwrap_or("")))
+        .replace("{attach_text}", &esc(att.text.as_deref().unwrap_or("")))
         .replace("{fields}", &fields)
 }
 
 fn format_field(field: &Field) -> String {
     FIELD_TEMPLATE
-        .replace("{title}", &field.title)
-        .replace("{value}", &field.value)
+        .replace("{title}", &esc(&field.title))
+        .replace("{value}", &esc(&field.value))
+}
+
+/// Escape characters that Telegram's HTML parse mode treats as markup.
+fn esc(s: &str) -> String {
+    s.replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
 }
