@@ -33,14 +33,12 @@ struct AppState {
 }
 
 #[derive(Serialize, Deserialize, Debug)]
-#[serde(deny_unknown_fields)]
 struct Field {
     title: String,
     value: String,
 }
 
 #[derive(Serialize, Deserialize, Debug)]
-#[serde(deny_unknown_fields)]
 struct Attachment {
     title: String,
     title_link: Option<String>,
@@ -49,7 +47,6 @@ struct Attachment {
 }
 
 #[derive(Serialize, Deserialize, Debug)]
-#[serde(deny_unknown_fields)]
 struct Payload {
     text: String,
     attachments: Vec<Attachment>,
@@ -85,7 +82,8 @@ async fn webhook(
 
     // Send to Telegram; log on failure but still return success to Glitchtip.
     if let Err(err) = send_message(&state, &message).await {
-        error!("Failed to send Telegram message: {}", err);
+        // without_url() keeps the bot token out of the logs.
+        error!("Failed to send Telegram message: {}", err.without_url());
     }
     (StatusCode::OK, Json(json!({ "status": "ok" })))
 }
