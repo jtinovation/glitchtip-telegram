@@ -1,0 +1,17 @@
+services:
+  telegram:
+    build: .
+    restart: unless-stopped
+    environment:
+      BOT_TOKEN: ${BOT_TOKEN}
+      CHAT_ID: ${CHAT_ID}
+      PORT: 8000
+      WEBHOOK: ${WEBHOOK}
+    networks:
+      default:
+        aliases: [telegram.internal]
+
+#printf 'BOT_TOKEN=isi_token\nCHAT_ID=isi_chat_id\nWEBHOOK=%s\n' "$(openssl rand -hex 16)" > .env
+#chmod 600 .env
+#nano .env
+#docker compose up -d --build telegram
