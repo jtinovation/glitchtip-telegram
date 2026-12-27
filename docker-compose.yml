@@ -8,8 +8,13 @@ services:
       PORT: 8000
       WEBHOOK: ${WEBHOOK}
     networks:
-      default:
+      glitchtip:
         aliases: [telegram.internal]
+
+networks:
+  glitchtip:
+    external: true
+    name: glitchtip_default
 
 #printf 'BOT_TOKEN=isi_token\nCHAT_ID=isi_chat_id\nWEBHOOK=%s\n' "$(openssl rand -hex 16)" > .env
 #chmod 600 .env
